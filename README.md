@@ -134,13 +134,6 @@ build:
         REDISVER: "74"
         NO_PKGCLEAN: "1"
       cache_dirs: ["pkgcache0:/var/cache/pkg"]
-    - tag: 15.1-80
-      containerfile: Containerfile
-      args:
-        FREEBSD_RELEASE: "15.1"
-        REDISVER: "80"
-        NO_PKGCLEAN: "1"
-      cache_dirs: ["pkgcache0:/var/cache/pkg"]
     - tag: 15.1-82
       containerfile: Containerfile
       args:
@@ -164,11 +157,18 @@ build:
       cache_dirs: ["pkgcache0:/var/cache/pkg"]
     - tag: 15.1-88
       containerfile: Containerfile
+      args:
+        FREEBSD_RELEASE: "15.1"
+        REDISVER: "88"
+        NO_PKGCLEAN: "1"
+      cache_dirs: ["pkgcache0:/var/cache/pkg"]
+    - tag: 15.1-810
+      containerfile: Containerfile
       aliases: ["latest"]
       default: true
       args:
         FREEBSD_RELEASE: "15.1"
-        REDISVER: "88"
+        REDISVER: "810"
         NO_PKGCLEAN: "1"
       cache_dirs: ["pkgcache0:/var/cache/pkg"]
     - tag: 15.1-devel
