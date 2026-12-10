@@ -1,0 +1,36 @@
+services:
+  redis:
+    image: ghcr.io/appjail-makejails/redis:15.1-810
+    restart: unless-stopped
+    ports:
+      - 6379:6379/tcp
+    volumes:
+      - /containers/redis/data:/data
+    environment:
+      PGID: "1000"
+      PUID: "1000"
+      UMASK: "0022"
+x-daemonless:
+  title: Redis
+  description: Redis is an open-source, networked, in-memory, key-value data store with optional durability. It is written in ANSI C. The development of Redis is sponsored by Redis Labs today; before that, it was sponsored by Pivotal and VMware. According to the monthly ranking by DB-Engines.com, Redis is the most popular key-value store. The name Redis means REmote DIctionary Server.
+  category: Databases
+  upstream_url: https://github.com/redis/redis
+  web_url: https://redis.io
+  appjail: true
+  docs:
+    ports:
+      "6379": Web UI
+    volumes:
+      /data:
+        desc: Persistent data (RDB snapshots and AOF logs)
+        level: primary
+    env:
+      PGID:
+        desc: Equivalent to `PUID` but for the Process Group ID.
+        level: advanced
+      PUID:
+        desc: Process User ID for the container's main process, allowing you to match the owner of files written to mounted host volumes to your host system's user. Writable volumes are changed based on this environment variable.
+        level: advanced
+      UMASK:
+        desc: Override default umask setting.
+        level: advanced
